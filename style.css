@@ -1,0 +1,252 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #1c1c1e;
+  --surface: #222224;
+  --btn-bg: #252423;
+  --shadow-dark: #141414;
+  --shadow-light: #2e2e30;
+  --text-main: #f0f0f0;
+  --text-sub: #888890;
+  --text-op: #c0c0c8;
+  --transition: all 0.15s ease;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  background: #141416;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: var(--text-main);
+}
+
+.container {
+  width: 100%;
+  max-width: 360px;
+}
+
+/* Calculator Card */
+.calculator {
+  background: var(--bg);
+  border-radius: 36px;
+  padding: 28px 24px 32px;
+  box-shadow:
+    20px 20px 60px #0d0d0f,
+    -8px -8px 30px #2a2a2c,
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* Display Screen */
+.display-container {
+  margin-bottom: 24px;
+}
+
+.display {
+  background: #191919;
+  border-radius: 20px;
+  padding: 20px 22px 16px;
+  text-align: right;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-shadow:
+    inset 6px 6px 16px #101010,
+    inset -4px -4px 10px #222224;
+}
+
+.previous-operand {
+  color: var(--text-sub);
+  font-size: 1rem;
+  font-weight: 300;
+  min-height: 22px;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.current-operand {
+  color: var(--text-main);
+  font-size: 2.8rem;
+  font-weight: 300;
+  letter-spacing: -1px;
+  line-height: 1;
+  word-break: break-all;
+}
+
+.operation {
+  display: none;
+}
+
+/* Button Grid */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+button {
+  padding: 0;
+  height: 68px;
+  border: none;
+  border-radius: 16px;
+  background: var(--btn-bg);
+  color: var(--text-op);
+  font-size: 1.15rem;
+  font-weight: 400;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow:
+    5px 5px 14px var(--shadow-dark),
+    -3px -3px 8px var(--shadow-light);
+  letter-spacing: 0.3px;
+}
+
+button:hover {
+  color: var(--text-main);
+  box-shadow:
+    6px 6px 16px var(--shadow-dark),
+    -4px -4px 10px var(--shadow-light);
+}
+
+button:active {
+  box-shadow:
+    inset 4px 4px 10px var(--shadow-dark),
+    inset -2px -2px 6px var(--shadow-light);
+  transform: scale(0.97);
+}
+
+/* Clear button - single cell (C) */
+button.clear {
+  background: var(--btn-bg);
+  color: var(--text-op);
+  grid-column: span 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+button.clear:hover {
+  color: #ff5f5f;
+}
+
+/* Delete button */
+button.delete {
+  background: var(--btn-bg);
+  color: var(--text-op);
+  grid-column: span 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+button.delete:hover {
+  color: #ff5f5f;
+}
+
+/* Operator Buttons */
+button.operator {
+  background: var(--btn-bg);
+  color: var(--text-op);
+  font-size: 1.3rem;
+  font-weight: 300;
+}
+
+button.operator:hover {
+  color: var(--text-main);
+}
+
+/* Number Buttons */
+button.number {
+  background: #252423;
+  color: var(--text-op);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+button.number:hover {
+  color: var(--text-main);
+}
+
+/* Decimal Button */
+button.decimal {
+  background: var(--btn-bg);
+  color: var(--text-op);
+  font-size: 1.4rem;
+}
+
+/* Percentage in number row */
+button#percentage {
+  background: var(--btn-bg);
+  color: var(--text-op);
+  font-size: 1.1rem;
+}
+
+/* Equals Button */
+button.equals {
+  background: var(--btn-bg);
+  color: var(--text-op);
+  grid-column: span 1;
+  font-size: 1.3rem;
+  font-weight: 300;
+}
+
+button.equals:hover {
+  color: var(--text-main);
+}
+
+/* Zero spans 2 columns */
+button.number[value="0"] {
+  grid-column: span 2;
+}
+
+
+/* Active operator highlight */
+button.active {
+  box-shadow:
+    inset 3px 3px 8px var(--shadow-dark),
+    inset -2px -2px 5px var(--shadow-light);
+  color: var(--text-main);
+}
+
+/* Pulse on result */
+@keyframes pulse {
+  0% { opacity: 1; }
+  40% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.display.result-ready .current-operand {
+  animation: pulse 0.4s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .calculator {
+    padding: 22px 18px 26px;
+    border-radius: 28px;
+  }
+
+  .current-operand {
+    font-size: 2.2rem;
+  }
+
+  button {
+    height: 60px;
+    font-size: 1rem;
+    border-radius: 14px;
+  }
+
+  .buttons-grid {
+    gap: 10px;
+  }
+}
